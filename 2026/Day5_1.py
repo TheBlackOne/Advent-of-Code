@@ -1,6 +1,4 @@
-import sys
-
-sys.setrecursionlimit(30000)
+from itertools import product
 
 input = """[9] [*9] [/2] [1->9] [oct] [bksp]"""
 
@@ -16,8 +14,8 @@ def multiply(display, parameter):
 def divide(display, parameter):
     return display // parameter
 
-def replace(display, parameter):
-    old, new = parameter
+def replace(display, parameters):
+    old, new = parameters
     return int(str(display).replace(old, new))
 
 def octal(display, _):
@@ -49,18 +47,15 @@ for button in input.split():
 
 displays = {0}
 
-def next_button(display):
-    for (function, parameter) in instructions:
-        new_display = function(display, parameter)
-        if new_display > 9999:
-            continue
-        if new_display not in displays:
-            displays.add(new_display)
-            next_button(new_display)
+for i in range(1, 4):
+    all_button_presses = list(product(instructions, repeat=i))
+    for button_presses in all_button_presses:
+        display = 0
+        for (function, parameter) in button_presses:
+            display = function(display, parameter)
 
-for (function, parameter) in instructions:
-    if function == append:
-        display = function(0, parameter)
-        next_button(display)    
+        if display > 999:
+            print()
+        displays.add(display)
 
 print(sum(displays))
