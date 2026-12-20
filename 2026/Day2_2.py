@@ -24,6 +24,8 @@ input = list(input)
 color_counter = Counter(input)
 
 new_program = ""
+
+# start at red, and walk backwards from there through the list: red, violet, blue etc.
 for i in range(0, -(len(colors)), -1):
     color = colors[i]
     if color in color_counter:
